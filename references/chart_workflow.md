@@ -34,9 +34,11 @@
 
 ## 走势图分支（数据图：matplotlib + Wind）
 
+> **取数一律用本技能自带脚本**（2026-12-01 起，本技能单独安装即可取数）：K 线用 `scripts/kline.py` 的 `kl()`；指数行情也可 `python3 scripts/dbms_api.py index-query …`；Wind 其他数据（宏观 EDB、个股、基金等）`python3 scripts/dbms_api.py wind <serverType> <toolName> '<参数JSON>'`（参数按 `wind-mcp-skill/references/` 契约填）。全部经螺丝钉数据工具箱、走党振铭的 Wind 积分池，凭证在 `~/.config/dbms/token`（不回显）。**不要直接运行 wind-mcp-skill CLI，也不要再用桌面 live-ppt-tool 里的 `live_helpers.kl`**（两者都扣个人积分）。图上来源仍写「Wind」。
+
 ### 取数
 - 指数代码**先查记忆 reference-live-index-codes**（已验证清单，含全收益/价格版区分）。已证实：创业板指全收益=创业板R=`399606.SZ`
-- 取数用 `live_helpers.kl(code, 'YYYY-MM-DD', 'YYYY-MM-DD', 'D')`（`sys.path` 加 `/Users/fanlili/Desktop/范丽丽./live-ppt-tool`），按年分段自动重试
+- 取数用 `kline.kl(code, 'YYYY-MM-DD', 'YYYY-MM-DD', 'D')`（`sys.path` 加 `~/.claude/skills/outline-builder/scripts`；基金加 `kind='fund'`，周频 `freq='W'`），按年分段自动重试；`kline.pct(name, data)` 归一化
 - 数据存 JSON 缓存再画图，避免改样式时重复取数
 - 合理性检查：全收益≥价格版、涨跌幅与常识相符；反常就换代码验证，别硬画
 
