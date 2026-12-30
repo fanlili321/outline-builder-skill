@@ -37,7 +37,7 @@ scripts/
 
 - 先读 `Desktop/范丽丽./live-ppt-tool/直播大纲制作指南.md`（九类选题套路、内容积木库、口径红线），本 skill 不重复这部分内容。
 - `lark-cli docs` 系列命令已升级到 v2，`SKILL.md` 里 A3/B4 段落的旧命令示例仅作说明，实际操作前用 `lark-cli skills read lark-doc` 读当前权威文档。
-- 投顾组合净值等内部数据要从 https://dbms.yhlsd.com/ 查询，走真实登录的浏览器访问（飞书/豆包扫码），不是 `lark-cli apps` 命令（那个身份没有协作者权限）；不再用旧的「螺丝钉数据工具箱」（妙搭 app）入口。登录后有直连 REST API（如 `/api/portfolio-nav?portfolioName=...&beginDate=...&endDate=...&page=1&pageSize=2000`），用浏览器 JS 里 `fetch(..., {credentials:'include'})` 复用已登录会话直接取数据，比等"历史导出"异步任务更快。
+- 投顾组合净值等内部数据从螺丝钉数据工具箱（https://dbms.yhlsd.com/）取，用本技能自带脚本直接取，不用登录浏览器：`python3 scripts/dbms_api.py get /portfolio-nav portfolioName=组合全称 beginDate=YYYY-MM-DD endDate=YYYY-MM-DD`（Python 里用 `get_all("/portfolio-nav", {...})`）。接口默认只回最近100条、单次最多1000条，`page`/`pageSize` 无效；脚本会自动取全，取不全会报错。不再用旧的「螺丝钉数据工具箱」（妙搭 app）入口。
 - **用户口头说的选题简称 ≠ 工具箱里的"组合名称"字面值，两者是多对一/需要人工指定映射，不能靠猜**（470期教训：用户说"主动优选"，工具箱里同时有"螺丝钉金钉宝主动优选A"和"…C"两个份额，AI 选错成了 A；已确认的映射见下表，遇到列表里没有的简称必须先问用户，不能凭字面相似度自己选）：
 
   | 用户口头简称 | 工具箱组合名称 |
